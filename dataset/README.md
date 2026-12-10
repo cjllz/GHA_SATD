@@ -1,41 +1,103 @@
-# 数据：原始候选与复核确认版
+# Analysis dataset
 
-本目录提供 1,046 条原始候选及 870 条复核确认记录，两张注释表均为九个字段。
+This directory contains the analysis tables and existing annotations for **Understanding Self-Admitted Technical Debt in GitHub Actions Workflows: An Empirical Study**.
 
-- [satd_comments.csv](satd_comments.csv)：1,046 行，九个字段。
-- [satd_comments_reviewed.csv](satd_comments_reviewed.csv)：876 行，由研究者确认待定项的人工复核确认版，覆盖 263 个仓库、552 个工作流。
-- [projects.csv](projects.csv)：对应的 300 个仓库及综合排名。
-- [checksums.json](checksums.json)：三张表的 SHA-256。
+## Files
 
-复核版保留 AI 上下文审查确认的 793 条，并根据研究者决定纳入待定项中的 77 条。待定项中排除的注释编号为 `9b3b3ea55734d0898562d78dfdb1fba6fefd061bb88d9fac62890ee6425dd605`。合计从原始候选中排除 176 条，字段值和原始顺序保持不变。详细复核范围见[首页](../README.md#人工复核确认版)。
+| File | Contents | Purpose |
+| --- | --- | --- |
+| [projects.csv](projects.csv) | 300 repositories | Archived project list and selection metrics. |
+| [satd_occurrences.csv](satd_occurrences.csv) | 895 occurrences | Repository/workflow distributions, locations, and occurrence-level relationships. |
+| [satd_unique.csv](satd_unique.csv) | 640 classified groups | Primary type/subtype and reason distributions. |
+| [workflow_metadata.csv](workflow_metadata.csv) | 575 metadata records for 566 workflows | Workflow identities and source paths supporting the SATD occurrences. |
+| [taxonomy.json](taxonomy.json) | 11 types, 47 subtypes, 10 locations, and 11 reasons plus Undetermined | Definitions, aliases, annotation sources, and migration provenance. |
+| [checksums.json](checksums.json) | SHA-256 digests | Integrity checks for all other files in this directory. |
+| [NOTES.md](NOTES.md) | Data notes | Existing version differences and analysis-scope notes. |
 
-## 候选表九字段
+All CSV files use **UTF-8**, a header row, and standard CSV quoting. JSON arrays inside cells must be decoded separately. Physical line counts are not record counts because comments may contain newlines.
 
-| 字段 | 含义 |
-|---|---|
-| satd_comment_id | 文件内容版本中某处注释的标识；相同内容被多个工作流使用时可能重复 |
-| name | 仓库名称的 JSON 数组，本表每行只关联一个仓库 |
-| file_hash | 对应 YAML 内容版本的哈希 |
-| comment_text | 注释原文，可能含换行 |
-| normalized_text | 正文的小写及空白归一化结果，不用于跨项目合并 |
-| matched_keywords | 命中的关键词，JSON 数组 |
-| line_start | 原 YAML 起始行号，从 1 开始 |
-| line_end | 原 YAML 结束行号，包含此行 |
-| satd_location | YAML 树路径，下标从 0 开始；无法确定为 unknown |
+The full 34,049-comment extraction, the complete 5,314-workflow corpus, and the 380-comment sample are outside the scope of this analysis-data release. The 7.4% prevalence estimate is reported from the study's sampling results; positive SATD tables alone cannot independently validate that estimate or the original manual-review agreement.
 
-一行是注释出现记录。原始表为关键词候选，复核表按本次复核决定筛选，但不保证无标签误差。相同注释在不同工作流中的出现保留。九字段表不带 workflow uid，不能仅凭文本或 ID 判断债务实体。
+## Counting and classification scope
 
-## 项目表字段
+The 895 occurrences cover **269 repositories** and **566 workflows**: 876 matched a retrieval keyword and 19 came from the inspected non-keyword sample.
 
-| 字段 | 含义 |
-|---|---|
-| rank / name / language | 综合排名 / 仓库名 / 主语言 |
-| codelines / age_years / stars | 代码行数 / 截至归档期的年龄 / stars |
-| contributors / commits | 累计贡献者数 / 累计提交数 |
-| workflow_commits_12m | 指定 12 个月内不同的工作流修改提交数 |
-| workflow_max_consecutive_months_12m | 该窗口内最长连续工作流活跃月份数 |
-| satd_candidate_count | 此仓库在原始 1,046 条候选表中的数量，不是复核后数量，不参与排名 |
-| size_percentile / age_percentile / stars_percentile | 在 401 个合格仓库中计算的三项百分位分 |
-| composite_score | 三项百分位分的等权平均值 |
+The saved mapping contains **660 normalized-text groups**. The primary classification includes **640 groups**, representing **874 occurrences**. The remaining **20 groups**, representing **21 occurrences**, have supplementary tentative type assignments. They remain in the occurrence table but have no row in the primary 640-group table.
 
-文件为 UTF-8 with BOM。先用 CSV 解析器读取，再对 JSON 数组字段解析。项目概况见 [仓库首页](../README.md)，运行说明见 [code/README.md](../code/README.md)。
+The 640-row table is therefore the existing classified subset of the 660 groups, not the result of simply applying exact-text deduplication to 895 rows. This release preserves the saved grouping and inclusion decisions; it performs no new semantic annotation.
+
+| Analysis | Counting unit and inclusion |
+| --- | --- |
+| Repository and workflow SATD distributions | All 895 occurrences. |
+| Primary type and subtype distributions | One row per classified group (640). |
+| Overall reason distribution | One row per classified group (640). |
+| Location distribution | All 895 occurrences. |
+| Original location-to-type figure | 874 occurrences with `in_original_location_type_plot=true`. |
+| Location-to-reason relationships | All 895 occurrences. |
+| Exploration using all occurrence-level type labels | All 895 occurrences, retaining the tentative status of 21 type assignments. |
+
+The original 874/895 figure scopes are preserved as flags. Including all 895 type labels is a different counting choice and should be stated explicitly when presenting results.
+
+## Occurrence fields
+
+| Field | Meaning |
+| --- | --- |
+| `occurrence_id` | Primary key: SHA-256 of repository, workflow UID, and source comment ID. |
+| `source_row` | Logical 1-based data-row position in the archived 895-row table. |
+| `satd_comment_id` | Original content-version comment ID; can repeat across repositories. |
+| `dedup_group_id` | Original group identifier, covering all 660 groups. |
+| `unique_satd_id` | Foreign key to the 640-group table; empty for 21 supplementary occurrences. |
+| `repository` | Repository in `owner/name` form. |
+| `workflow_uid` | Workflow lifecycle ID from the source dataset. Count workflows by `(repository, workflow_uid)`. |
+| `file_path` | Source path when unambiguous; otherwise empty. |
+| `file_paths` | JSON array of all supporting paths. |
+| `workflow_match_status` | `one_path` or `multiple_paths_same_workflow`. |
+| `file_hash` | Workflow content SHA-256. |
+| `comment_text` | Extracted comment, including markers and embedded newlines. |
+| `normalized_text` | Archived normalized comment body; explicit group IDs remain authoritative for grouping. |
+| `matched_keywords` | JSON array of retrieval keywords. |
+| `retrieval_group` | `keyword_hit` or `nonhit_sample`. |
+| `line_start`, `line_end` | Inclusive, 1-based source line numbers. |
+| `satd_location` | Associated YAML path. |
+| `location` | Annotated workflow location category. |
+| `type`, `subtype`, `reason` | Existing occurrence-level labels. |
+| `type_annotation_status` | `existing_640_classification` or `supplementary_tentative`. |
+| `in_unique_analysis` | Whether the occurrence belongs to the primary 640-group classification. |
+| `in_original_location_type_plot` | Inclusion flag for the archived location-to-type figure. |
+
+Join to workflow metadata on `(repository, workflow_uid, file_hash)`. This may be a one-to-many join; do not inflate occurrence counts by counting joined metadata rows. There are three occurrences with multiple paths but a uniquely identified lifecycle. The metadata contains 568 repository/path pairs and 566 repository/workflow-UID pairs; these units should not be interchanged.
+
+## Unique-comment fields
+
+| Field | Meaning |
+| --- | --- |
+| `unique_satd_id` | Primary classification group's identifier. |
+| `representative_occurrence_id` | Foreign key to the representative occurrence. |
+| `representative_satd_comment_id` | Original ID of the representative comment. |
+| `comment_text`, `normalized_text` | Representative text. |
+| `type`, `subtype`, `reason` | Primary labels for the 640-group analysis. |
+| `occurrence_count` | Number of mapped occurrence records; sums to 874 across this table. |
+| `repository_count`, `repositories` | Number and JSON array of repositories containing the group. |
+| `occurrence_ids` | JSON array preserving the full occurrence-to-group mapping. |
+
+The historical label `Staged Rollout` is displayed as **Planned Work Sequencing**, matching manuscript terminology without changing membership or counts. `Undetermined` denotes insufficient evidence rather than a substantive reason.
+
+## Projects and workflow metadata
+
+`projects.csv` preserves the archived 300 projects and their metrics: name, language, code size, age, stars, contributors, commits, workflow activity, candidate count, and ranking fields. `satd_candidate_count` counts keyword candidates, not confirmed SATD.
+
+The archived ranking fields and project population are preserved without rerunning selection. Existing methods differences are listed separately in [NOTES.md](NOTES.md).
+
+`workflow_metadata.csv` includes only records supporting released SATD occurrences. Its 575 records are not the complete workflow corpus. Fields: `workflow_record_id`, `repository`, `workflow_uid`, `commit_hash`, `file_path`, `file_hash`, `committed_date`, `previous_file_path`, `previous_file_hash`, `git_change_type`. Dates retain their original Unix timestamps.
+
+## Provenance and text restoration
+
+Occurrence membership is preserved from the repository's 895-row `gaw_satd_comments.csv` at commit [3ffa4e66](https://github.com/cjllz/GHA_SATD/commit/3ffa4e66e57b3bdf62d4c1033f5b053191fd5126). Labels, grouping, and inclusion flags were imported from saved study artifacts. Source filenames, SHA-256 digests, and definition sources appear in `taxonomy.json`. This migration does not establish independent review of the imported labels; the original supplementary tentative status is retained.
+
+Five comments had damaged characters or changed whitespace/newlines in the GB18030 export. Their text was restored from the UTF-8 candidate table by matching source comment ID, repository, and content hash. Every released comment's text and line range reproduce its original SHA-256 comment ID. The five restored IDs are recorded in `taxonomy.json`.
+
+Former candidate, reviewed, and workflow files remain retrievable from the pinned Git history. They are no longer presented as competing final datasets.
+
+## File integrity
+
+SHA-256 digests, byte sizes, CSV row counts, and field names are listed in `checksums.json`. This reorganization leaves the scripts in `code/` unchanged; the older verifier still refers to the earlier dataset filenames and should not be used to validate this directory.

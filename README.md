@@ -8,7 +8,7 @@ This repository accompanies our empirical study of self-admitted technical debt 
 
 GitHub Actions workflows automate building, testing, deployment, and other development activities. Like source code, these workflows can contain temporary workarounds, incomplete implementations, and deferred improvements. When developers explicitly acknowledge such compromises in comments, they document SATD.
 
-We studied workflow comments from 300 mature and actively maintained open-source repositories. We manually examined comments retrieved using 73 SATD keywords and a random sample of comments without these keywords. The resulting dataset contains 895 confirmed SATD occurrences. After removing duplicate comment texts, we analyzed 640 distinct comments to develop a taxonomy of 11 types and 47 subtypes.
+We studied workflow comments from 300 mature and actively maintained open-source repositories. We manually examined comments retrieved using 73 SATD keywords and a random sample of comments without these keywords. The resulting dataset contains 895 confirmed SATD occurrences. The primary classification comprises 640 text groups and a taxonomy of 11 types and 47 subtypes. The saved grouping and analysis inclusion decisions are documented in the dataset README.
 
 ## Research Questions
 
@@ -35,31 +35,31 @@ The study uses the [GitHub Actions workflow histories dataset](https://zenodo.or
 | Manually inspected sample without keywords | 380 |
 | Confirmed SATD comments in that sample | 19 |
 | Total confirmed SATD occurrences | 895 |
-| Distinct SATD comment texts | 640 |
+| Normalized-text groups in the archived mapping | 660 |
+| Text groups in the primary classification | 640 |
 | Repositories with confirmed SATD | 269 |
 | Workflows with confirmed SATD | 566 |
 
 ### Dataset Construction
 
-1. Select 300 mature and actively maintained repositories from the source dataset.
-2. Retrieve the latest non-deleted workflows and extract comments from YAML configuration and embedded scripts. Exclude files that cannot be reliably processed.
-3. Retrieve candidate comments using 73 SATD keywords. Two annotators independently inspect the 1,046 candidates and resolve disagreements with a third annotator, confirming 876 SATD comments.
-4. Inspect a random sample of 380 comments without keywords using the same procedure, confirming another 19 SATD comments.
+1. **Repository Selection:** Select 300 mature and actively maintained repositories from the source dataset.
+2. **Workflow Collection and Comment Extraction:** Retrieve the latest non-deleted workflows and extract comments from YAML configuration and embedded scripts, excluding files that cannot be reliably processed.
+3. **SATD Identification:** Retrieve 1,046 candidate comments using 73 SATD keywords.
+4. **Manual Classification:** As described in the paper, two annotators inspect the candidates and a random sample of 380 comments without keywords, resolving disagreements with a third annotator. The reported results contain 876 keyword-matched SATD comments and 19 additional non-keyword comments.
 
 ### Units of Analysis
 
-The study distinguishes **comment occurrences** from **distinct comment texts**:
-
 | Analysis | Data used |
 | --- | --- |
-| RQ1: SATD counts across repositories and workflows | All 895 confirmed occurrences |
-| RQ2: SATD types and subtypes | 640 distinct comment texts |
-| RQ3: Overall distribution of reasons | 640 distinct comment texts |
-| RQ3: Locations and relationships among types, locations, and reasons | All 895 confirmed occurrences |
+| RQ1: SATD counts across repositories and workflows | All 895 confirmed occurrences. |
+| RQ2: Primary SATD types and subtypes | 640 classified text groups, representing 874 occurrences. |
+| RQ3: Overall distribution of reasons | The same 640 classified groups. |
+| RQ3: Locations and location-to-reason relationships | All 895 occurrences. |
+| Original location-to-type figure | 874 occurrences belonging to the primary classified groups. |
 
-Identical comments may appear at different locations within or across workflows. These occurrences are retained in the location and relationship analyses.
+The archived mapping contains 660 text groups; 20 groups comprising 21 occurrences are outside the primary 640-group classification and retain supplementary tentative type labels. Both the mapping and the inclusion flags are available in the released tables. Analyses that use all 895 type labels should explicitly account for these tentative assignments.
 
-The estimated **7.4% prevalence** is calculated as `(876 + 33,003 × 19/380) / 34,049`. It includes an estimate of SATD among comments without keywords; it is not the proportion obtained by dividing the 895 confirmed occurrences by all extracted comments.
+The estimated **7.4% prevalence** is calculated as `(876 + 33,003 × 19/380) / 34,049`. It is a sampling-based study estimate, not `895 / 34,049`. The original sampling records are outside this analysis-data release.
 
 ## Main Findings
 
@@ -71,40 +71,29 @@ The estimated **7.4% prevalence** is calculated as `(876 + 33,003 × 19/380) / 3
 
 | Path | Description |
 | --- | --- |
-| [`dataset/`](dataset/) | Released data and supporting workflow metadata. |
-| [`dataset/satd_comments.csv`](dataset/satd_comments.csv) | The 1,046 keyword-matched candidate comments. |
-| [`dataset/satd_comments_reviewed.csv`](dataset/satd_comments_reviewed.csv) | The 876 confirmed SATD comments from the keyword-matched group. |
-| [`dataset/projects.csv`](dataset/projects.csv) | Metadata for the 300 selected repositories. |
-| [`dataset/README.md`](dataset/README.md) | Dataset field descriptions. |
-| [`code/`](code/) | Scripts for project selection, comment extraction, latest-version selection, and sampling. |
-| [`code/keywords.txt`](code/keywords.txt) | The 73 SATD retrieval keywords. |
-| [`code/README.md`](code/README.md) | Input requirements and commands for the data preparation scripts. |
-| [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) | Attribution and reuse information for source data and adapted materials. |
-
-### Release Status
-
-The statistics above describe the complete study. The current public data release contains the keyword-matched candidates and their 876 confirmed SATD comments. The additional 19 SATD comments, the combined 895-occurrence dataset, the 640-comment classification, and the final RQ analysis outputs remain to be added. The existing validation script checks the keyword-matched release; it does not reproduce the complete paper results.
+| [dataset/projects.csv](dataset/projects.csv) | The 300 archived repositories and selection metrics. |
+| [dataset/satd_occurrences.csv](dataset/satd_occurrences.csv) | All 895 SATD occurrences, source identities, labels, and group mappings. |
+| [dataset/satd_unique.csv](dataset/satd_unique.csv) | The 640 primary classified groups and their type, subtype, and reason labels. |
+| [dataset/workflow_metadata.csv](dataset/workflow_metadata.csv) | 575 supporting metadata records for 566 workflows containing released SATD. |
+| [dataset/taxonomy.json](dataset/taxonomy.json) | Label definitions, aliases, annotation provenance, and text-restoration details. |
+| [dataset/README.md](dataset/README.md) | Field definitions, counting units, and inclusion decisions. |
+| [dataset/checksums.json](dataset/checksums.json) | SHA-256 digests and table schemas. |
+| [dataset/NOTES.md](dataset/NOTES.md) | Existing data-version and analysis-scope differences, recorded separately. |
+| [code/README.md](code/README.md) | Archived data preparation scripts and their input requirements. |
+| [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | Source attribution and reuse information. |
 
 ## Getting Started
 
-The data preparation scripts use **Python 3.12**. Clone the repository and install the dependencies:
+Clone the repository:
 
 ```bash
 git clone https://github.com/cjllz/GHA_SATD.git
 cd GHA_SATD
-python -m pip install -r code/requirements.txt
 ```
 
-The released CSV files can be inspected without downloading the full source workflow archive. Use a CSV reader that supports UTF-8 with BOM, such as Python's `utf-8-sig` encoding. Some columns contain JSON arrays; see the dataset documentation for their interpretation.
+The analysis data are in `dataset/`. All CSV files use UTF-8; some columns contain JSON arrays. See [dataset/README.md](dataset/README.md) for fields, table relationships, and counting units, and [dataset/NOTES.md](dataset/NOTES.md) for existing data differences.
 
-For data preparation, obtain the source dataset linked above and follow the input layout and commands in [`code/README.md`](code/README.md). Available command-line options can be inspected with:
-
-```bash
-python code/01_select_projects.py --help
-python code/02_extract_candidates.py --help
-python code/03_select_latest.py --help
-python code/04_sample_nonhit.py --help
-```
+The original extraction, full workflow corpus, and 380-comment sample are outside this release. Earlier dataset versions remain available in Git history. The preparation code is unchanged by this reorganization; its original verifier targets earlier filenames.
 
 ## Citation
 

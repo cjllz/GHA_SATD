@@ -1,0 +1,509 @@
+{
+  "schema_version": "1.0",
+  "description": "Existing study labels and definitions, imported without new semantic annotation.",
+  "types": [
+    {
+      "name": "Infrastructure Debt",
+      "definition": "Shortcomings in a project's infrastructure that can delay or disrupt software development activities.",
+      "subtypes": [
+        {
+          "name": "Workflow Configuration and Orchestration",
+          "definition": "Refers to incomplete or suboptimal configuration of workflow interfaces, execution logic, and coordination mechanisms, including parameter passing, trigger conditions, job dependencies, concurrency control, status checks, and workflow visibility.",
+          "introduced_or_refined": true
+        },
+        {
+          "name": "Dependency Management",
+          "definition": "Refers to deficiencies in the preparation, configuration, or maintenance of the software environment required by CI workflows, including dependency installation, version compatibility, runtime settings, and shared environment images.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Development Tool Integration",
+          "definition": "Refers to limitations in the capabilities or integration of development support tools used in CI workflows, including incomplete analysis coverage, unsuitable analysis rules, inefficient execution, and incorrect failure handling.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Runner Resource Allocation",
+          "definition": "Refers to incomplete or suboptimal provisioning, allocation, or migration of CI runners and computing resources, including unavailable execution platforms and insufficient processing, memory, or storage capacity.",
+          "introduced_or_refined": true
+        },
+        {
+          "name": "External Service Access",
+          "definition": "Refers to problems with network connectivity or external service availability that affect CI workflows, including DNS resolution failures, connection interruptions, service timeouts, and API rate limits.",
+          "introduced_or_refined": true
+        },
+        {
+          "name": "Access Configuration Management",
+          "definition": "Refers to missing or incorrect configuration of the identities, credentials, and permissions required for CI tasks to authenticate with services, access infrastructure, and perform their intended operations.",
+          "introduced_or_refined": true
+        },
+        {
+          "name": "Artifact Management",
+          "definition": "Refers to deficiencies in the collection, storage, organization, transfer, or publication of CI artifacts, logs, and reports required for delivery, diagnosis, archival, or auditing.",
+          "introduced_or_refined": true
+        },
+        {
+          "name": "Cache Management",
+          "definition": "Refers to incomplete or ineffective management of cached data retained to avoid repeated downloads, dependency installation, or computation, including deficiencies in cache keys, scope, restoration, updates, and eviction.",
+          "introduced_or_refined": true
+        },
+        {
+          "name": "Repository State Management",
+          "definition": "Refers to problems in checking out source code or maintaining repository state that can leave subsequent workflow steps with incorrect revisions, incomplete source trees, or inconsistent version control metadata.",
+          "introduced_or_refined": true
+        }
+      ]
+    },
+    {
+      "name": "Test Debt",
+      "definition": "Shortcomings in testing activities that can reduce the quality of testing.",
+      "subtypes": [
+        {
+          "name": "Test Completeness",
+          "definition": "Refers to missing test cases, validation activities, or execution configurations that leave required functionality, inputs, platforms, or dependency combinations insufficiently tested.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Test Execution Failures",
+          "definition": "Refers to known failures, errors, hangs, or compatibility problems that prevent intended test configurations from executing correctly and require repair, a temporary workaround, or restoration of affected tests.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Test Design and Maintenance",
+          "definition": "Refers to deficiencies in test design, execution methods, harness configuration, or test data and fixtures that require preparation, revision, or adaptation to support appropriate testing.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Test Diagnostics",
+          "definition": "Refers to incomplete or inaccurate collection, analysis, attribution, or reporting of test results that limits failure diagnosis or the interpretation of coverage and benchmark measurements.",
+          "introduced_or_refined": true
+        },
+        {
+          "name": "Test Flakiness",
+          "definition": "Refers to tests that produce inconsistent outcomes across repeated executions without changes to the test or production code, reducing confidence in the reliability of test results.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Test Quality Gates",
+          "definition": "Refers to deficiencies in determining or enforcing test acceptance, such as unreliable baselines, disabled defect detection, relaxed thresholds, or failures that are allowed to pass CI.",
+          "introduced_or_refined": true
+        },
+        {
+          "name": "Test Efficiency",
+          "definition": "Refers to execution-time, cost, or computing-resource constraints that require tests to be restricted, postponed, disabled, or run with relaxed time limits.",
+          "introduced_or_refined": false
+        }
+      ]
+    },
+    {
+      "name": "Build Debt",
+      "definition": "Problems that make software more difficult or more time-consuming to build.",
+      "subtypes": [
+        {
+          "name": "Build Target Coverage",
+          "definition": "Missing or incomplete support for building an intended platform, architecture, component, or variant.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Build Dependencies",
+          "definition": "Deficiencies in how build dependencies are declared, selected, resolved, or installed.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Build Compatibility",
+          "definition": "Limitations that arise when building with a particular toolchain, tool version, or combination of build components.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Artifact Delivery",
+          "definition": "Deficiencies in preparing distributable build outputs or making them available through a release channel, including packaging, versioning, signing, and publication.",
+          "introduced_or_refined": true
+        },
+        {
+          "name": "Build Options",
+          "definition": "Missing, incorrect, or inconsistent settings for an existing build target, such as compiler flags, linker flags, or feature options.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Build Orchestration",
+          "definition": "Deficiencies in how build tasks are selected, ordered, or composed, including omitted steps and duplicated task definitions.",
+          "introduced_or_refined": true
+        },
+        {
+          "name": "Build Efficiency",
+          "definition": "Avoidable build time or resource use caused by redundant work, ineffective caching, or limited parallelism.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Build Execution",
+          "definition": "Faults in build commands, scripts, or error handling that affect whether a build operation runs correctly or reports its outcome accurately.",
+          "introduced_or_refined": false
+        }
+      ]
+    },
+    {
+      "name": "Code Debt",
+      "definition": "Implementation choices that make code harder to read or maintain.",
+      "subtypes": [
+        {
+          "name": "Code Cleanup",
+          "definition": "Refers to obsolete, unused, redundant, or temporary code and configuration that remain in workflows and require removal or consolidation.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Modularity",
+          "definition": "Refers to workflow logic that remains embedded or scattered across implementations and requires extraction into reusable scripts, actions, or shared configuration to improve reuse and maintainability.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Naming Smells",
+          "definition": "Refers to unclear, inconsistent, or outdated names that inadequately convey the purpose of workflow elements and require renaming or standardization to improve readability.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Hard Coding",
+          "definition": "Refers to workflow code that embeds fixed paths, branch names, or repository-specific values, or depends excessively on particular environment variables and external scripts, limiting its adaptability and portability.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Code Structure",
+          "definition": "Refers to local deficiencies in command composition, control flow, file handling, or the organization of workflow steps that require simplification or restructuring within the existing implementation.",
+          "introduced_or_refined": false
+        }
+      ]
+    },
+    {
+      "name": "Process Debt",
+      "definition": "Shortcomings in how development activities are organized or carried out.",
+      "subtypes": [
+        {
+          "name": "Synchronization Debt",
+          "definition": "Interdependent activities or processes are poorly coordinated because their triggers, execution order, or conventions do not align.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Roles Debt",
+          "definition": "The assignment of responsibilities is unclear or differs from what developers expect of the people or teams involved.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Undefined Validation Policy",
+          "definition": "Developers have yet to define which versions the project supports or which build and test checks should run for each version.",
+          "introduced_or_refined": true
+        },
+        {
+          "name": "On-Hold Process Debt",
+          "definition": "Developers acknowledge a shortcoming in an existing development or maintenance process and state what must happen before they will address it.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Incomplete Workflow Steps",
+          "definition": "A step that developers expect the workflow to perform is missing or exists only as a placeholder.",
+          "introduced_or_refined": false
+        }
+      ]
+    },
+    {
+      "name": "Requirements Debt",
+      "definition": "An implementation only partially satisfies a requirement or leaves it unimplemented altogether.",
+      "subtypes": [
+        {
+          "name": "Security Requirements",
+          "definition": "Refers to acknowledged gaps in the implementation of security requirements, including intended protection measures or vulnerability remediation that remain incomplete or deferred.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Functional Requirements",
+          "definition": "Refers to required capabilities of the subject software that remain absent or partially implemented, leaving intended operations or use cases unsupported.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Performance Requirements",
+          "definition": "Refers to acknowledged deficiencies in the execution speed, scalability, or resource efficiency of the subject software relative to its intended performance.",
+          "introduced_or_refined": false
+        }
+      ]
+    },
+    {
+      "name": "Defect Debt",
+      "definition": "Known faults that developers have identified but have deferred fixing.",
+      "subtypes": [
+        {
+          "name": "Configuration and Selection Errors",
+          "definition": "Refers to acknowledged faults in configuration entries or selection logic that can cause a workflow to use invalid settings, incorrect values, or unintended targets.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Insufficient Checking and Error Handling",
+          "definition": "Refers to missing or inadequate checks and error handling for execution preconditions, exceptional results, or runtime state, leaving acknowledged failure conditions unresolved or only temporarily mitigated.",
+          "introduced_or_refined": false
+        }
+      ]
+    },
+    {
+      "name": "Automation Test Debt",
+      "definition": "Deferred work needed to automate the testing of existing functionality.",
+      "subtypes": [
+        {
+          "name": "CI Test Integration",
+          "definition": "Refers to intended test activities that lack a working execution path in CI, including missing test invocations, ineffective platform enablement, or unimplemented execution on target devices.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Test Instrumentation Support",
+          "definition": "Refers to incomplete instrumentation of the software and its dependencies that prevents an intended automated checking capability from being enabled in CI.",
+          "introduced_or_refined": true
+        }
+      ]
+    },
+    {
+      "name": "People Debt",
+      "definition": "Limited staff availability delays development or maintenance work.",
+      "subtypes": [
+        {
+          "name": "Lack of Maintainers",
+          "definition": "Refers to unresolved workflow issues whose repair or maintenance is deferred because no maintainer is available to undertake the work.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Developer Time Constraints",
+          "definition": "Refers to maintenance tasks that remain deferred because the responsible developer lacks sufficient time to address existing issues.",
+          "introduced_or_refined": false
+        }
+      ]
+    },
+    {
+      "name": "Documentation Debt",
+      "definition": "Project documentation is missing, incomplete, or out of date.",
+      "subtypes": [
+        {
+          "name": "Documentation Automation Limitations",
+          "definition": "A workflow cannot generate or publish documentation as intended, or keep it in sync with its source.",
+          "introduced_or_refined": true
+        },
+        {
+          "name": "Documentation Updates",
+          "definition": "Developers recognize that existing documentation needs updating and leave the revision for later.",
+          "introduced_or_refined": false
+        },
+        {
+          "name": "Inconsistent Documentation",
+          "definition": "Developers report that two pieces of documentation give different information about the same change or release.",
+          "introduced_or_refined": false
+        }
+      ]
+    },
+    {
+      "name": "Versioning Debt",
+      "definition": "Problems in how a project manages source code under version control.",
+      "subtypes": [
+        {
+          "name": "Upstream Tag Retrieval",
+          "definition": "\\rule[-1pt]{0pt}{4.2ex}Refers to deferred improvements in tag retrieval for forked repositories, including fetching tags from the fork's source repository before those from the official repository.",
+          "introduced_or_refined": true
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "name": "Environment variables",
+      "definition": "Definition of environment variables through env at the workflow, job, or step level."
+    },
+    {
+      "name": "Execution environment and supporting services",
+      "definition": "Selection of runners and configuration of job containers and service containers required for workflow execution.",
+      "aliases": [
+        "Execution environment"
+      ]
+    },
+    {
+      "name": "Commands",
+      "definition": "Execution of shell commands or scripts through run, including shell selection, working directories, and their defaults."
+    },
+    {
+      "name": "Triggers",
+      "definition": "Specification of workflow-triggering events, event filters, schedules, and manual-dispatch inputs. The workflow_call interface is classified as workflow reuse."
+    },
+    {
+      "name": "Matrix strategy",
+      "definition": "Generation of job variants from parameter combinations, including matrix inclusion, exclusion, parallelism limits, and fail-fast behavior."
+    },
+    {
+      "name": "Action reuse",
+      "definition": "Invocation of an action within a job step through uses, together with its with input parameters."
+    },
+    {
+      "name": "Execution orchestration and control",
+      "definition": "Coordination of job and step execution through conditions, job dependencies and outputs, concurrency controls, timeouts, and failure-handling settings."
+    },
+    {
+      "name": "Workflow reuse",
+      "definition": "Declaration and invocation of reusable workflows, including their input, output, and secret interfaces."
+    },
+    {
+      "name": "Naming",
+      "definition": "Assignment of workflow, workflow-run, job, and step names, as well as step identifiers."
+    },
+    {
+      "name": "Permissions",
+      "definition": "Configuration of the access granted to GITHUB_TOKEN at the workflow or job level."
+    }
+  ],
+  "reasons": [
+    {
+      "name": "Platform Limitations",
+      "definition": "Restrictions in GitHub Actions semantics or built-in GitHub behavior that prevent the intended automation.",
+      "substantive_reason": true
+    },
+    {
+      "name": "Tooling Limitations",
+      "definition": "Defects, missing capabilities, or restrictive behavior in a specific action, tool, or library.",
+      "substantive_reason": true
+    },
+    {
+      "name": "Compatibility Constraints",
+      "definition": "Incompatibilities between components, versions, or execution environments, including those arising from legacy support requirements.",
+      "substantive_reason": true
+    },
+    {
+      "name": "Missing Prerequisites",
+      "definition": "Unavailable inputs or setup required to enable the intended automation, such as a release, artifact, dataset, or credential.",
+      "substantive_reason": true
+    },
+    {
+      "name": "Execution Failures",
+      "definition": "Failures, hangs, or flaky outcomes in existing tasks that prompt a workaround or deferral and whose underlying cause is project-local or unresolved.",
+      "substantive_reason": true
+    },
+    {
+      "name": "Service Constraints",
+      "definition": "Outages, connectivity problems, or quotas that disrupt or restrict the use of a remote service.",
+      "substantive_reason": true
+    },
+    {
+      "name": "Resource Constraints",
+      "definition": "Limits on runner capacity, hardware, execution time, storage, or budget that make the intended workload impractical.",
+      "substantive_reason": true
+    },
+    {
+      "name": "Security and Compliance",
+      "definition": "Security risks or compliance obligations that require the intended automation to be restricted or deferred.",
+      "substantive_reason": true
+    },
+    {
+      "name": "Planned Work Sequencing",
+      "definition": "Changes are intentionally deferred until an earlier planned activity, such as testing, validation, migration, or release, has been completed.",
+      "substantive_reason": true,
+      "aliases": [
+        "Staged Rollout"
+      ]
+    },
+    {
+      "name": "Implementation Effort",
+      "definition": "Substantial redesign, integration, or coordination effort that leads developers to use or retain a simpler implementation.",
+      "substantive_reason": true
+    },
+    {
+      "name": "Limited Maintenance Capacity",
+      "definition": "Insufficient maintainer time or the absence of an owner for the required work.",
+      "substantive_reason": true
+    },
+    {
+      "name": "Undetermined",
+      "definition": "The available evidence is insufficient to determine why the workflow compromise was adopted or retained.",
+      "substantive_reason": false
+    }
+  ],
+  "provenance": {
+    "repository_base_commit": "3ffa4e66e57b3bdf62d4c1033f5b053191fd5126",
+    "membership_source": "dataset/gaw_satd_comments.csv at repository_base_commit",
+    "group_mapping_source": "gaw_satd_comments_deduplicated.csv (660 groups; all_source_row_numbers)",
+    "primary_type_source": "satd_relationships_bundle.zip/inputs/rq2_640_labeled(2).csv",
+    "primary_reason_source": "satd_relationships_bundle.zip/inputs/reason_final.csv",
+    "occurrence_label_source": "relations_874_895_package.zip/plot_data.csv and type_895.csv",
+    "supplementary_type_source": "relations_874_895_package.zip/supplementary_type_21_tentative.csv",
+    "definition_source": "GHA_SATD_EMSE_Authors_Overleaf.zip/GHA_SATD_Type.tex and SATD_Reasons.tex; existing location labels",
+    "new_manual_annotation_performed": false,
+    "source_annotation_review_status": "Not established by this migration; original supplementary tentative status is retained.",
+    "reason_label_alias": {
+      "Staged Rollout": "Planned Work Sequencing"
+    },
+    "text_restoration": {
+      "source": "UTF-8 candidate table at repository_base_commit",
+      "method": "Join by satd_comment_id, repository and file_hash; require original comment-ID SHA-256 verification.",
+      "restored_records": [
+        {
+          "satd_comment_id": "2f9204bb79163b0dbdc7d201d412eacfb391bbd0b11d9cd6dbaf65647140f03f",
+          "restored_fields": [
+            "comment_text",
+            "normalized_text"
+          ]
+        },
+        {
+          "satd_comment_id": "b118c97c803fb5a2f13d1c133ca3000dc31b2c3c9054d6198ad6c1679049ee3e",
+          "restored_fields": [
+            "comment_text",
+            "normalized_text"
+          ]
+        },
+        {
+          "satd_comment_id": "da4e0e40ca1a65d1299c0623ce873c05d9a86cab32a0131d44e40a71e7a335cc",
+          "restored_fields": [
+            "comment_text"
+          ]
+        },
+        {
+          "satd_comment_id": "4fdb1333964ddea238c8f21fb98d7ff855ad517f335d0fcba76408aa8fa5531c",
+          "restored_fields": [
+            "comment_text"
+          ]
+        },
+        {
+          "satd_comment_id": "7e760e7b87359a93b6c9d9182ac4b19b2d59b04c952e9ff554b34ee67337adef",
+          "restored_fields": [
+            "comment_text",
+            "normalized_text"
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "filename": "dataset/gaw_satd_comments.csv",
+        "sha256": "2190db25047e317f652e28d0c425975969411e682de30b3a31304de9bee5f172"
+      },
+      {
+        "filename": "dataset/satd_comments.csv",
+        "sha256": "dfc1a2f557bc7db94bd0303f8ba51d2e9e967378ce0421c2dbb914d4873030ba"
+      },
+      {
+        "filename": "dataset/gaw_workflows.csv",
+        "sha256": "550039b535e2c5b1d8a7b078e42c92a0a868c8955494a05dde1c94cfe9faa78a"
+      },
+      {
+        "filename": "gaw_satd_comments_deduplicated.csv",
+        "sha256": "e9bd0335001ea72981a107fe7a6e4b3c17896a1b1d8fa59d23a9bd64b2a22d4a"
+      },
+      {
+        "filename": "satd_relationships_bundle/inputs/rq2_640_labeled(2).csv",
+        "sha256": "4091abda6078d7a70bf828c8cd6c82dfc7e1a848794778336e3e395308e61724"
+      },
+      {
+        "filename": "satd_relationships_bundle/inputs/reason_final.csv",
+        "sha256": "8900e92d3fbb66a8a4efc0af86e5e1e96e73c34b02428e463cd552ac1c9089b3"
+      },
+      {
+        "filename": "relations_874_895_package/plot_data.csv",
+        "sha256": "96327bfab3e7fd2dff5c7f12a40450576172d4a6e293921865ca6200f6032c5a"
+      },
+      {
+        "filename": "relations_874_895_package/type_895.csv",
+        "sha256": "b73241cde3e1cd85c5913886d9062bf7f51253fd539fa2af5075a1fc740f46ed"
+      },
+      {
+        "filename": "relations_874_895_package/supplementary_type_21_tentative.csv",
+        "sha256": "21408cf46754f84ad06aeb967b973175cb54095c5e289190d2668138a4da838d"
+      }
+    ]
+  }
+}

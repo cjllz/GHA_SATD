@@ -1,4 +1,4 @@
-﻿rank,name,language,codelines,age_years,stars,contributors,commits,workflow_commits_12m,workflow_max_consecutive_months_12m,satd_candidate_count,size_percentile,age_percentile,stars_percentile,composite_score
+rank,name,language,codelines,age_years,stars,contributors,commits,workflow_commits_12m,workflow_max_consecutive_months_12m,satd_candidate_count,size_percentile,age_percentile,stars_percentile,composite_score
 1,moby/moby,Go,2292220,13.1851,71531,395,55978,76,12,7,97.0,87.75,97.0,93.91666666666667
 2,netdata/netdata,C,1713548,12.7743,78102,405,21836,55,12,1,92.75,85.75,97.5,92.0
 3,ruby/ruby,Ruby,1756571,16.0765,23520,368,97558,371,12,4,93.0,98.0,82.5,91.16666666666667

@@ -1,14 +1,104 @@
 {
-  "dataset/projects.csv": {
-    "sha256": "c4997840778aeb99971a81d2a660255cbc88abcd336069af5db90ee10cc9cd39",
-    "bytes": 29377
+  "NOTES.md": {
+    "sha256": "7aa287ff5e63df3c5fa41572382a0af702f6736cd4c7f46a47158f349d3c7992",
+    "size_bytes": 1785
   },
-  "dataset/satd_comments.csv": {
-    "sha256": "dfc1a2f557bc7db94bd0303f8ba51d2e9e967378ce0421c2dbb914d4873030ba",
-    "bytes": 551001
+  "README.md": {
+    "sha256": "aa6ac7a9dc919810d515f3139d87a3b23f924b9e6bac6f0900e40ccc585cbe87",
+    "size_bytes": 8522
   },
-  "dataset/satd_comments_reviewed.csv": {
-    "sha256": "9cc19d3e817846de064e332abe4b027794491b12fb9cbfcf2bc914ea660eb0ac",
-    "bytes": 451133
+  "projects.csv": {
+    "sha256": "14738c83b6dd5cb8c515eb669f12f84f12b5190d8e60f046beb5d10aedb18352",
+    "size_bytes": 29073,
+    "columns": [
+      "rank",
+      "name",
+      "language",
+      "codelines",
+      "age_years",
+      "stars",
+      "contributors",
+      "commits",
+      "workflow_commits_12m",
+      "workflow_max_consecutive_months_12m",
+      "satd_candidate_count",
+      "size_percentile",
+      "age_percentile",
+      "stars_percentile",
+      "composite_score"
+    ],
+    "rows": 300
+  },
+  "satd_occurrences.csv": {
+    "sha256": "3c09bda798837935c6e414701932eb1cf80af4b9a3c6b0dff0a15f116338b90e",
+    "size_bytes": 801858,
+    "columns": [
+      "occurrence_id",
+      "source_row",
+      "satd_comment_id",
+      "dedup_group_id",
+      "unique_satd_id",
+      "repository",
+      "workflow_uid",
+      "file_path",
+      "file_paths",
+      "workflow_match_status",
+      "file_hash",
+      "comment_text",
+      "normalized_text",
+      "matched_keywords",
+      "retrieval_group",
+      "line_start",
+      "line_end",
+      "satd_location",
+      "location",
+      "type",
+      "subtype",
+      "reason",
+      "type_annotation_status",
+      "in_unique_analysis",
+      "in_original_location_type_plot"
+    ],
+    "rows": 895
+  },
+  "satd_unique.csv": {
+    "sha256": "518b6168c1b714b1fe5014ef5bb3aec565e5442862437f17dffd235060e2c0ec",
+    "size_bytes": 438280,
+    "columns": [
+      "unique_satd_id",
+      "representative_occurrence_id",
+      "representative_satd_comment_id",
+      "comment_text",
+      "normalized_text",
+      "type",
+      "subtype",
+      "reason",
+      "occurrence_count",
+      "repository_count",
+      "repositories",
+      "occurrence_ids"
+    ],
+    "rows": 640
+  },
+  "taxonomy.json": {
+    "sha256": "21a525437c73abd631e188aefb1e8ecfb59b36364699a41915a8602cbe928881",
+    "size_bytes": 24510
+  },
+  "workflow_metadata.csv": {
+    "sha256": "7406bb9c73bc1be3708d2b1d3533faf799f929fdfa7ec5c32ab473e0e314efb9",
+    "size_bytes": 249398,
+    "columns": [
+      "workflow_record_id",
+      "repository",
+      "workflow_uid",
+      "commit_hash",
+      "file_path",
+      "file_hash",
+      "committed_date",
+      "previous_file_path",
+      "previous_file_hash",
+      "git_change_type"
+    ],
+    "rows": 575
   }
 }
